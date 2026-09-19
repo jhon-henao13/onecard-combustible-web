@@ -156,6 +156,7 @@ const ContactModal = ({ isOpen, onClose, initialEmail = '' }) => {
     // --- Campos estándar (idénticos al form de Salesforce) ---
     salesforceBody.append('oid', '00DDn000006DZc5');
     salesforceBody.append('retURL', 'https://soluciones.onecard.mx/gracias/');
+    salesforceBody.append('country_code', 'MX');
     salesforceBody.append('first_name', formData.nombre);
     salesforceBody.append('last_name', formData.apellido);
     salesforceBody.append('email', formData.email);
