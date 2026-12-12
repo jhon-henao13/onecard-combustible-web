@@ -188,7 +188,7 @@ const ContactModal = ({ isOpen, onClose, initialEmail = '' }) => {
     // );
 
     // --- Origen del lead (hidden) ---
-    salesforceBody.append('lead_source', 'Website');
+    salesforceBody.append('lead_source', 'Google Ads');
   
     try {
       await fetch('https://webto.salesforce.com/servlet/servlet.WebToLead', {
