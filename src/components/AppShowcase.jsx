@@ -148,30 +148,17 @@ const AppShowcase = () => {
 
               {/* Pantalla Interna del GIF sin recortes */}
               <div className="relative w-full h-full bg-black rounded-[2.2rem] overflow-hidden flex items-center justify-center pt-2">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentAdmin.id}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.3 }}
-                    className="w-full h-full flex items-center justify-center p-1"
-                  >
-                    {currentAdmin.mediaUrl ? (
-                      <img 
-                        src={currentAdmin.mediaUrl} 
-                        alt={currentAdmin.title}
-                        className="w-full h-full object-contain rounded-[1.8rem]"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col items-center justify-center text-center p-6 text-white">
-                        <span className="text-5xl mb-4">{currentAdmin.icon}</span>
-                        <h4 className="font-bold text-lg">{currentAdmin.title}</h4>
-                        <p className="text-xs text-slate-400 mt-2">{currentAdmin.description}</p>
-                      </div>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
+                <div className="w-full h-full flex items-center justify-center p-1">
+                  <video
+                    src={gifAdmin}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-contain rounded-[1.8rem]"
+                  />
+                </div>
+
               </div>
             </div>
 
@@ -222,30 +209,18 @@ const AppShowcase = () => {
 
               {/* Pantalla Interna del GIF sin recortes */}
               <div className="relative w-full h-full bg-black rounded-[2.2rem] overflow-hidden flex items-center justify-center pt-2">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentDriver.id}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.3 }}
-                    className="w-full h-full flex items-center justify-center p-1"
-                  >
-                    {currentDriver.mediaUrl ? (
-                      <img 
-                        src={currentDriver.mediaUrl} 
-                        alt={currentDriver.title}
-                        className="w-full h-full object-contain rounded-[1.8rem]"
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-slate-900 to-slate-800 flex flex-col items-center justify-center text-center p-6 text-white">
-                        <span className="text-5xl mb-4">{currentDriver.icon}</span>
-                        <h4 className="font-bold text-lg">{currentDriver.title}</h4>
-                        <p className="text-xs text-slate-400 mt-2">{currentDriver.description}</p>
-                      </div>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
+                
+                <div className="w-full h-full flex items-center justify-center p-1">
+                  <video
+                    src={gifUsuarios}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-contain rounded-[1.8rem]"
+                  />
+                </div>
+                            
               </div>
             </div>
 
