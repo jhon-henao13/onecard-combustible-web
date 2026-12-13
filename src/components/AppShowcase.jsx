@@ -1,8 +1,8 @@
 // src/components/AppShowcase.jsx
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import gifAdmin from '../assets/gif-videodemo-admin.gif';
-import gifUsuarios from '../assets/gif-videodemo-usuarios.gif';
+import gifAdmin from '../assets/gif-videodemo-admin.mp4';
+import gifUsuarios from '../assets/gif-videodemo-usuarios.mp4';
 
 // Datos para la App de Administradores
 const ADMIN_FEATURES = [
