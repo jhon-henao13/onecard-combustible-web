@@ -1,391 +1,254 @@
-// src/components/Hero.jsx
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+// src/components/FuelHeroSection.jsx
+import React from 'react';
+import { motion } from 'framer-motion';
 
-import cardBlue from '../assets/hero-right/card-blue.webp';
-import cardRed from '../assets/hero-right/card-red.webp';
 import cardGreen from '../assets/hero-right/card-green.webp';
-import cnbvIcon from '../assets/hero-right/cnbv-icon.webp';
-import satIcon from '../assets/hero-right/sat-icon.webp';
+import cardRed from '../assets/hero-right/card-red.webp';
+import cardBlack from '../assets/card-black.webp';
 
-// import logoFord from '../assets/brands/LogoFord.png';
-import logoKia from '../assets/brands/LogoKIA.webp';
-import logoDiken from '../assets/brands/diken-logo.png';
-import logoGrupoSenda from '../assets/brands/gruposenda.png';
-import logoHyundai from '../assets/brands/hyundai-logo.jpg';
-import logoLg from '../assets/brands/logo-lg.webp';
-import logoSally from '../assets/brands/sally-beauty-logo.png';
-import logoSharp from '../assets/brands/sharp-logo.png';
-import logoSuperSalads from '../assets/brands/super-salads-logo.png';
-import logoTeleperformance from '../assets/brands/teleperformance-logo.png';
-import logoVivaAerobus from '../assets/brands/viva-aerobus-Logo.png';
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.9 },
-  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: "easeOut" } },
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.12, delayChildren: 0.1 },
+  },
 };
 
-// Palabras o frases que rotarán con animación de barrido vertical
-const ROTATING_PHRASES = [
-  "deducibilidad al 100%",
-  "control total de gastos",
-  "cero comisiones ocultas",
-  "reportes en tiempo real"
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const HIGHLIGHTS = [
+  'Modelo tradicional o bajo demanda',
+  'Control total del consumo',
+  'Red abierta a nivel nacional',
 ];
 
-// Dominios públicos bloqueados
-const DISALLOWED_DOMAINS = [
-  'gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 
-  'icloud.com', 'live.com', 'msn.com', 'yahoo.es', 'hotmail.es'
+const METRICS = [
+  { value: '100%', label: 'Deducible' },
+  { value: 'SAT', label: 'Autorizada' },
+  { value: '24/7', label: 'Dispersión' },
+  { value: '1 CFDI', label: 'Mensual' },
 ];
 
-const Hero = ({ onOpenModal }) => {
-
-    
-
-const BRAND_LOGOS = [
-  // { name: 'Ford', logo: logoFord },
-  { name: 'KIA', logo: logoKia },
-  { name: 'Diken', logo: logoDiken },
-  { name: 'Grupo Senda', logo: logoGrupoSenda },
-  { name: 'Hyundai', logo: logoHyundai },
-  { name: 'LG', logo: logoLg },
-  { name: 'Sally Beauty', logo: logoSally },
-  { name: 'Sharp', logo: logoSharp },
-  { name: 'Super Salads', logo: logoSuperSalads },
-  { name: 'Teleperformance', logo: logoTeleperformance },
-  { name: 'Viva Aerobus', logo: logoVivaAerobus },
-];
-
-  // Estados del Formulario y Pop-up
-  const [email, setEmail] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [textIndex, setTextIndex] = useState(0);
-
-  // Intervalo para cambiar las frases con barrido vertical
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTextIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Validación de Correo Empresarial
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setErrorMsg('');
-
-    if (!email || !email.includes('@')) {
-      setErrorMsg('Por favor ingresa un correo válido.');
-      return;
+const FuelHeroSection = ({ onOpenModal, onScrollToCalculator }) => {
+  const handleQuoteClick = () => {
+    if (onScrollToCalculator) {
+      onScrollToCalculator();
+    } else if (onOpenModal) {
+      onOpenModal('');
     }
+  };
 
-    const domain = email.split('@')[1]?.toLowerCase();
-    if (DISALLOWED_DOMAINS.includes(domain)) {
-      setErrorMsg('Ingresa un correo empresarial (ej. nombre@tuempresa.com).');
-      return;
+  const handleDemoClick = () => {
+    if (onOpenModal) {
+      onOpenModal('');
     }
-
-    // Abre el modal pasando el email introducido
-    onOpenModal(email);
   };
 
   return (
-    <section className="relative min-h-screen w-full pt-[8rem] max-[600px]:pt-2 pb-[4rem] max-[600px]:pb-48 bg-hero-gradient flex items-center justify-center overflow-hidden">
-      
-      {/* Contenedor Principal */}
-      <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 max-[600px]:gap-12 items-start w-full">
-        
-        {/* Text Content */}
+    <section
+      aria-label="Control de combustible empresarial"
+      className="relative w-full overflow-hidden bg-gradient-to-br from-[#F4F8FB] via-[#EAF3FA] to-[#DCECF7] pt-28 pb-16 lg:pt-32 lg:pb-24"
+    >
+      {/* Halo decorativo sutil con los tonos de marca */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-onecard-sky/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/4 h-[280px] w-[280px] rounded-full bg-onecard-blue/10 blur-3xl"
+      />
+
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 md:px-12 lg:grid-cols-12 lg:gap-8">
+        {/* Columna Izquierda: Copy, Beneficios, CTAs y Métricas */}
         <motion.div
+          variants={containerVariants}
           initial="hidden"
           animate="visible"
-          variants={cardVariants}
-          className="lg:col-span-7 space-y-6 mt-10 max-[600px]:mt-28"
+          className="space-y-6 lg:col-span-7"
         >
-          <p className="text-white/90 font-light text-xl">Despensa y Combustible</p>
-          
-          {/* H1 con Animación de Barrido Vertical en el span */}
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.8rem] max-[570px]:text-[1.6rem] !mt-4 font-bold !leading-[1.4] text-white">
-            Monederos corporativos con{' '}
-            <span className="inline-block relative overflow-hidden h-[1.3em] align-bottom">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={textIndex}
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                  className="block text-[#00b7eb] whitespace-nowrap"
-                >
-                  {ROTATING_PHRASES[textIndex]}
-                </motion.span>
-              </AnimatePresence>
+          <motion.h1
+            variants={itemVariants}
+            className="text-4xl font-extrabold tracking-tight text-onecard-dark sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]"
+          >
+            Controla el combustible{' '}
+            <span className="mt-1 block bg-gradient-to-r from-onecard-blue via-onecard-sky to-onecard-accent bg-clip-text text-transparent">
+              de tu empresa, a tu manera
             </span>
-          </h1>
+          </motion.h1>
 
-          {/* Form con Candado Corporativo */}
-          <div className="!mt-16 max-w-xl w-full">
-            <form 
-              onSubmit={handleSubmit}
-              className="flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-xl shadow-2xl w-full border border-white/20 relative"
+          <motion.p
+            variants={itemVariants}
+            className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg"
+          >
+            Desde fondeo tradicional masivo hasta consumo bajo demanda, adapta
+            la operación a tu negocio con control total y sin fricciones.
+          </motion.p>
+
+          {/* Lista de beneficios con checkmarks */}
+          <motion.ul variants={itemVariants} className="space-y-2.5 pt-1">
+            {HIGHLIGHTS.map((text) => (
+              <li
+                key={text}
+                className="flex items-center gap-3 text-sm font-medium text-slate-700 sm:text-base"
+              >
+                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-onecard-sky/15 text-onecard-blue">
+                  <svg
+                    className="h-3.5 w-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={3}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </motion.ul>
+
+          {/* Botones CTA */}
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-wrap items-center gap-4 pt-2"
+          >
+            <button
+              type="button"
+              onClick={handleQuoteClick}
+              className="group inline-flex items-center justify-center rounded-3xl bg-gradient-to-r from-onecard-blue to-onecard-sky px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-onecard-sky/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-onecard-sky/35 active:translate-y-0 sm:text-base"
             >
-              <div className="flex items-center flex-grow px-3">
-                {/* Icono Candado Corporativo */}
-                <svg className="w-5 h-5 text-gray-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-                <input 
-                  type="email" 
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
-                  placeholder="Tu correo empresarial" 
-                  className="w-full py-3 text-black placeholder-gray-400 focus:outline-none text-sm md:text-base"
-                />
+              Solicita una propuesta para tu flotilla
+            </button>
+
+            <button
+              type="button"
+              onClick={handleDemoClick}
+              className="group inline-flex items-center justify-center gap-2 rounded-3xl border border-onecard-sky/40 bg-white/80 px-6 py-3.5 text-sm font-semibold text-onecard-blue backdrop-blur-sm transition-all duration-300 hover:border-onecard-sky hover:bg-white sm:text-base"
+            >
+              <span>Agenda una demo</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </button>
+          </motion.div>
+
+          {/* Barra Inferior de 4 Métricas */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 grid max-w-xl grid-cols-2 divide-y divide-slate-200/80 rounded-2xl border border-slate-200/90 bg-white/90 py-4 shadow-sm backdrop-blur-md sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+          >
+            {METRICS.map((metric) => (
+              <div
+                key={metric.label}
+                className="flex flex-col items-center justify-center px-3 py-2 text-center sm:py-0"
+              >
+                <span className="text-lg font-extrabold text-onecard-blue sm:text-xl">
+                  {metric.value}
+                </span>
+                <span className="mt-0.5 text-xs font-medium text-slate-500">
+                  {metric.label}
+                </span>
               </div>
-
-              <button
-                type="submit" 
-                className="bg-onecard-sky hover:bg-onecard-sky/90 text-white font-semibold px-8 py-3 rounded-lg flex items-center justify-center gap-2 transition-all transform active:scale-95 whitespace-nowrap"
-              >
-                Agenda tu demo 
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-            </form>
-
-            {/* Mensaje de Error de Validación */}
-            {errorMsg && (
-              <motion.p 
-                initial={{ opacity: 0, y: -5 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-red-300 text-xs md:text-sm font-medium mt-2 pl-3 flex items-center gap-1"
-              >
-                <span>⚠️</span> {errorMsg}
-              </motion.p>
-            )}
-          </div>
+            ))}
+          </motion.div>
         </motion.div>
 
-        {/* Área de la Imagen */}
-        {/* Área de la Imagen - Composición Animada 3D en Cascada */}
-        <motion.div 
-          initial="hidden"
-          animate="visible"
-          variants={cardVariants}
-          className="lg:col-span-5 relative w-full h-[380px] sm:h-[450px] lg:h-[500px] flex items-center justify-center select-none"
-        >
-          <div className="relative w-full max-w-[420px] sm:max-w-[480px] h-full flex items-center justify-center">
-
-            {/* 1. Tarjeta Azul (Fondo / Despensa) */}
-            <motion.img 
-              src={cardBlue} 
-              alt="One Card Despensa Azul" 
-              initial={{ opacity: 0, x: -30, y: -20 }}
-              animate={{ 
-                opacity: 1, 
-                x: 0, 
-                y: [0, -12, 0] 
+        {/* Columna Derecha: Composición Escalonada de las 3 Tarjetas */}
+        <div className="relative flex h-[380px] w-full items-center justify-center select-none sm:h-[440px] lg:col-span-5 lg:h-[490px]">
+          <div className="relative h-full w-full max-w-[440px]">
+            {/* 1. Tarjeta Verde (Fondo Derecha) */}
+            <motion.img
+              src={cardGreen}
+              alt="Tarjeta One Card Combustible Gasolina"
+              initial={{ opacity: 0, x: 40, y: 24, rotate: 4 }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                y: [0, -8, 0],
+                rotate: 3,
               }}
               transition={{
-                opacity: { duration: 0.8, delay: 0.2 },
-                x: { duration: 0.8, delay: 0.2 },
-                y: { duration: 5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }
-              }}
-              whileHover={{ scale: 1.05, zIndex: 40 }}
-              className="absolute top-[2%] left-[2%] w-[43%] max-[800px]:w-[50%] min-[800px]:w-[53%] h-auto object-contain drop-shadow-xl z-10 cursor-pointer transition-shadow"
-            />
-
-            {/* 2. Tarjeta Roja (Centro / Gasolina Premium) */}
-            {/* <motion.img 
-              src={cardRed} 
-              alt="One Card Combustible Roja" 
-              initial={{ opacity: 0, x: -20, y: 20 }}
-              animate={{ 
-                opacity: 1, 
-                x: 0, 
-                y: [0, -16, 0] 
-              }}
-              transition={{
-                opacity: { duration: 0.8, delay: 0.4 },
-                x: { duration: 0.8, delay: 0.4 },
-                y: { duration: 5.8, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 0.5 }
-              }}
-              whileHover={{ scale: 1.05, zIndex: 40 }}
-              className="absolute top-[20%] left-[25%] w-[40%] max-[800px]:w-[40%] min-[800px]:w-[50%] h-auto object-contain drop-shadow-2xl z-20 cursor-pointer transition-shadow"
-            /> */}
-
-            {/* 3. Tarjeta Verde (Frente / Gasolina Magna) */}
-            <motion.img 
-              src={cardGreen} 
-              alt="One Card Combustible Verde" 
-              initial={{ opacity: 0, x: 30, y: 30 }}
-              animate={{ 
-                opacity: 1, 
-                x: 0, 
-                y: [0, -10, 0] 
-              }}
-              transition={{
-                opacity: { duration: 0.8, delay: 0.6 },
-                x: { duration: 0.8, delay: 0.6 },
-                y: { duration: 4.5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 1 }
-              }}
-              whileHover={{ scale: 1.05, zIndex: 40 }}
-              className="absolute top-[35%] left-[50%] w-[40%] max-[800px]:w-[45%] min-[800px]:w-[50%] h-auto object-contain drop-shadow-2xl z-30 cursor-pointer transition-shadow"
-            />
-
-            {/* 4. Icono CNBV */}
-            {/* <motion.img 
-              src={cnbvIcon} 
-              alt="Sello CNBV" 
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ 
-                opacity: 1, 
-                scale: 1,
-                y: [0, -8, 0]
-              }}
-              transition={{
-                opacity: { duration: 0.6, delay: 0.8 },
-                scale: { duration: 0.6, delay: 0.8 },
-                y: { duration: 4, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 0.3 }
-              }}
-              className="absolute top-[3%] right-[33%] w-[13%] max-w-[55px] h-auto object-contain drop-shadow-lg z-20 pointer-events-none"
-            /> */}
-
-            {/* 5. Icono SAT */}
-            <motion.img 
-              src={satIcon} 
-              alt="Sello SAT" 
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ 
-                opacity: 1, 
-                scale: 1,
-                y: [0, -10, 0]
-              }}
-              transition={{
-                opacity: { duration: 0.6, delay: 1 },
-                scale: { duration: 0.6, delay: 1 },
-                y: { duration: 4.8, repeat: Infinity, repeatType: "reverse", ease: "easeInOut", delay: 0.7 }
-              }}
-              className="absolute top-[16%] right-[17%] w-[15%] max-w-[59px] h-auto object-contain drop-shadow-lg z-20 pointer-events-none"
-            />
-
-          </div>
-        </motion.div>
-
-      </div>
-
-      {/* Logos Section - Carrusel Infinito Interactivo y Deslizable */}
-      {/* <motion.div 
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="absolute bottom-4 sm:bottom-6 left-0 w-full px-4 sm:px-6 md:px-12 pointer-events-auto"
-      >
-        <div className="max-w-7xl mx-auto border-t border-white/10 pt-4 flex flex-col items-center justify-between gap-4">
-          <p className="text-xs md:text-sm text-white/60 font-medium tracking-wide uppercase">
-            + de 2,500 empresas confían en nosotros
-          </p>
-
-          
-          <div className="relative w-full overflow-hidden py-2 cursor-grab active:cursor-grabbing [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <motion.div
-              className="flex items-center gap-10 sm:gap-14 md:gap-16 w-max"
-              drag="x"
-              dragConstraints={{ left: -1000, right: 0 }}
-              animate={{ x: ['0%', '-50%'] }}
-              transition={{
-                x: {
-                  ease: 'linear',
-                  duration: 28,
+                opacity: { duration: 0.7, delay: 0.35 },
+                x: { duration: 0.7, delay: 0.35 },
+                y: {
+                  duration: 5.2,
                   repeat: Infinity,
-                }
+                  repeatType: 'reverse',
+                  ease: 'easeInOut',
+                  delay: 0.8,
+                },
               }}
-              whileHover={{ animationPlayState: 'paused' }}
-            >
-              
-              {[...BRAND_LOGOS, ...BRAND_LOGOS].map((brand, index) => (
-                <div
-                  key={`${brand.name}-${index}`}
-                  className="flex-shrink-0 flex items-center justify-center h-16 w-32 sm:w-36 group pointer-events-none"
-                >
-                  <img 
-                    src={brand.logo} 
-                    alt={`Logo ${brand.name}`} 
-                    className={`max-w-full object-contain brightness-0 invert opacity-70 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 pointer-events-auto ${
-                      ['Ford', 'Grupo Senda', 'KIA', 'Teleperformance'].includes(brand.name)
-                        ? 'max-h-14 sm:max-h-20' 
-                        : ['Hyundai', 'Sally Beauty', 'Sharp', 'Super Salads'].includes(brand.name) 
-                        ? 'max-h-16 sm:max-h-20' 
-                        : 'max-h-8 sm:max-h-10'
-                    }`}
-                  />
-                </div>
-              ))}
-            </motion.div>
+              whileHover={{ y: -14, scale: 1.03, zIndex: 35 }}
+              className="absolute right-[2%] top-[24%] z-10 w-[52%] cursor-pointer rounded-2xl object-contain shadow-xl transition-shadow duration-300 hover:shadow-2xl"
+            />
+
+            {/* 2. Tarjeta Negra (Centro) */}
+            <motion.img
+              src={cardBlack}
+              alt="Tarjeta One Card Combustible Diésel"
+              initial={{ opacity: 0, x: 25, y: 12, rotate: 2 }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                y: [0, -10, 0],
+                rotate: 1.5,
+              }}
+              transition={{
+                opacity: { duration: 0.7, delay: 0.2 },
+                x: { duration: 0.7, delay: 0.2 },
+                y: {
+                  duration: 4.6,
+                  repeat: Infinity,
+                  repeatType: 'reverse',
+                  ease: 'easeInOut',
+                  delay: 0.4,
+                },
+              }}
+              whileHover={{ y: -16, scale: 1.04, zIndex: 35 }}
+              className="absolute left-[27%] top-[12%] z-20 w-[53%] cursor-pointer rounded-2xl object-contain shadow-2xl transition-shadow duration-300 hover:shadow-2xl"
+            />
+
+            {/* 3. Tarjeta Roja (Frente Izquierda) */}
+            <motion.img
+              src={cardRed}
+              alt="Tarjeta One Card Combustible Premium"
+              initial={{ opacity: 0, x: -25, y: 10, rotate: -2 }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                y: [0, -12, 0],
+                rotate: -1,
+              }}
+              transition={{
+                opacity: { duration: 0.7, delay: 0.05 },
+                x: { duration: 0.7, delay: 0.05 },
+                y: {
+                  duration: 4.2,
+                  repeat: Infinity,
+                  repeatType: 'reverse',
+                  ease: 'easeInOut',
+                },
+              }}
+              whileHover={{ y: -18, scale: 1.05, zIndex: 35 }}
+              className="absolute left-[3%] top-[2%] z-30 w-[54%] cursor-pointer rounded-2xl object-contain shadow-[0_24px_50px_-12px_rgba(0,37,62,0.35)] transition-shadow duration-300 hover:shadow-[0_28px_60px_-12px_rgba(0,151,218,0.4)]"
+            />
           </div>
         </div>
-      </motion.div> */}
-
-      {/* POP-UP MODAL (Formulario Extendido) */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/60 backdrop-blur-sm">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white rounded-2xl p-6 md:p-8 max-w-md w-full shadow-2xl text-gray-800 relative border border-gray-100"
-            >
-              <button 
-                onClick={() => setIsModalOpen(false)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
-              >
-                ✕
-              </button>
-
-              <div className="text-center space-y-2 mb-6">
-                <span className="bg-sky-100 text-[#0097DA] text-xs font-semibold px-3 py-1 rounded-full uppercase">Casi listo</span>
-                <h3 className="text-2xl font-bold text-gray-900">Completa tu Solicitud</h3>
-                <p className="text-sm text-gray-500">Hemos verificado tu correo corporativo: <strong className="text-gray-700">{email}</strong></p>
-              </div>
-
-              {/* Formulario Secundario (Pronto) */}
-              <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); alert('Demo solicitada exitosamente'); setIsModalOpen(false); }}>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">Nombre Completo</label>
-                  <input type="text" required placeholder="Ej. Carlos Mendoza" className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#0097DA] text-sm" />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">Teléfono Móvil</label>
-                  <input type="tel" required placeholder="+57 300 000 0000" className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#0097DA] text-sm" />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-600 mb-1">Número de Empleados</label>
-                  <select className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#0097DA] text-sm text-gray-700">
-                    <option>1 - 10 empleados</option>
-                    <option>11 - 50 empleados</option>
-                    <option>51 - 200 empleados</option>
-                    <option>Más de 200 empleados</option>
-                  </select>
-                </div>
-
-                <button type="submit" className="w-full bg-[#0097DA] hover:bg-[#0097DA]/90 text-white font-semibold py-3 rounded-lg shadow-lg transition-all mt-2">
-                  Confirmar y Agendar
-                </button>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
-
+      </div>
     </section>
   );
 };
 
-export default Hero;
+export default FuelHeroSection;

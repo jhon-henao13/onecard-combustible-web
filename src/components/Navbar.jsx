@@ -36,7 +36,7 @@ const Navbar = ({ onOpenModal }) => {
         className={`max-w-7xl mx-auto px-5 sm:px-8 transition-all duration-500 rounded-2xl flex items-center justify-between ${
           isScrolled
             ? 'bg-[#00253E]/85 backdrop-blur-xl border border-white/15 shadow-2xl shadow-black/40 py-3'
-            : 'bg-transparent border border-transparent py-2'
+            : 'bg-black/60 border border-transparent py-2'
         }`}
       >
         {/* LOGO */}
