@@ -16,7 +16,7 @@ const CTASection = ({ onOpenModal }) => {
   return (
     <section
       aria-label="Cotización de combustible empresarial"
-      className="relative w-full py-4 sm:py-8 lg:pt-8 lg:pb-32 px-4 sm:px-6 md:px-12 bg-[#001422] text-white overflow-x-clip"
+      className="relative w-full py-4 sm:py-8 lg:pt-16 lg:pb-32 px-4 sm:px-6 md:px-12 bg-[#001422] text-white overflow-x-clip"
     >
       {/* Halos ambientales de marca */}
       <div

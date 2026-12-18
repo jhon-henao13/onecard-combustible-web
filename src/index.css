@@ -29,3 +29,21 @@ html, body {
 .premium-form-shadow {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
 }
+
+
+
+/* Destello suave al aterrizar por scroll en el formulario */
+@keyframes formArrivePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 183, 235, 0.55), 0 24px 80px -15px rgba(0, 0, 0, 0.8);
+    border-color: rgba(0, 183, 235, 0.85);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(0, 183, 235, 0), 0 24px 80px -15px rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.form-arrive-highlight {
+  animation: formArrivePulse 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
