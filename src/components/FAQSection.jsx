@@ -10,43 +10,58 @@ const FAQS = [
   },
   {
     id: 2,
+    question: '¿La tarjeta de combustible es deducible al 100%?',
+    answer: 'Sí. De acuerdo con la Resolución Miscelánea Fiscal, los gastos en combustible pagados con monederos electrónicos autorizados por el SAT son 100% deducibles. Recibes un solo CFDI mensual.'
+  },
+  {
+    id: 3,
     question: '¿Por qué contratar un monedero de combustible si mis choferes ya usan tarjetas de crédito bancarias?',
     answer: 'Las tarjetas de crédito bancarias tradicionales no cumplen con las reglas específicas del SAT para la deducibilidad limpia de gasolina, no consolidan todas tus cargas en un solo CFDI mensual, ni permiten limitar el uso por kilometraje, horario o tipo de combustible. Con One Card obtienes deducibilidad al 100% y control operativo total.'
   },
   {
-    id: 3,
-    question: '¿Aceptan la tarjeta de gasolina One Card en cualquier gasolinera de carretera o provincia?',
-    answer: 'Sí. Al contar con el respaldo de la red nacional VISA con chip de alta seguridad, la tarjeta pasa en cualquier estación de servicio del país que cuente con terminal punto de venta bancaria, sin necesidad de buscar grupos gasolineros específicos.'
-  },
-  {
     id: 4,
-    question: '¿Es mejor dar la despensa en efectivo o nómina ordinaria que en monedero?',
-    answer: 'Dar la despensa en efectivo o nómina ordinaria integra directamente al Salario Base de Cotización (SBC), disparando tus pagos de IMSS, INFONAVIT e ISR. Otorgarla mediante el monedero autorizado de One Card bajo el esquema de previsión social la hace deducible de impuestos para la empresa (hasta el 53%) y llega al 100% íntegra al colaborador sin retenciones de ISR.'
+    question: '¿En qué gasolineras es aceptada?',
+    answer: 'La tarjeta es aceptada en cualquier estación de servicio a nivel nacional, sin restricción de marca o ubicación.'
   },
   {
     id: 5,
+    question: '¿Puedo establecer límites de gasto por tarjeta?',
+    answer: 'Sí. Desde la plataforma web puedes configurar límites por transacción, por día y por tarjeta individual. Solo el usuario autorizado puede utilizarla.'
+  },
+  {
+    id: 6,
+    question: '¿Qué tipos de combustible cubre?',
+    answer: 'Cubrimos Gasolina Magna, Gasolina Premium y Diesel. Cada tipo de combustible tiene su propia tarjeta diferenciada por color.'
+  },
+  {
+    id: 7,
+    question: '¿Cuánto cuesta el servicio?',
+    answer: 'Para conocer nuestros costos, solicita una cotización y uno de nuestros ejecutivos se pondrá en contacto contigo con una propuesta personalizada.'
+  },
+  {
+    id: 8,
     question: 'Actualmente trabajo con otro proveedor ¿qué tan difícil es cambiarme a One Card?',
     answer: 'Es un proceso sin complicaciones. Nosotros nos encargamos de toda la transición operativa, entregamos tus tarjetas listas para usar y te otorgamos primera emisión de tarjetas sin costo al migrar con nosotros.'
   },
   {
-    id: 6,
+    id: 9,
     question: '¿Cuáles son los tiempos de entrega de los plásticos?',
     answer: 'Entregamos las tarjetas en un lapso de 24 a 48 horas en Monterrey y área metropolitana, y de 3 a 4 días hábiles en el resto de la República Mexicana.'
   },
   {
-    id: 7,
+    id: 10,
     question: '¿En cuánto tiempo puedo empezar a usar las tarjetas?',
     answer: 'El proceso de alta toma entre 5 y 7 días hábiles. Recibirás cotización en menos de 24 horas y entregamos las tarjetas personalizadas a cada colaborador donde tú indiques.'
   },
   {
-    id: 8,
+    id: 11,
     question: '¿Hay un mínimo de tarjetas para contratar?',
     answer: 'No tenemos mínimos rígidos. Atendemos desde pequeñas y medianas empresas hasta corporativos con miles de colaboradores. Contáctanos para diseñar una propuesta a tu medida.'
   },
   {
-    id: 9,
-    question: '¿Qué pasa si un empleado pierde su tarjeta?',
-    answer: 'Puedes bloquearla inmediatamente desde el portal sin esperar llamadas. Reposición rápida con el saldo intacto. Las tarjetas cuentan con chip y NIP para máxima seguridad.'
+    id: 12,
+    question: '¿Qué pasa en caso de robo o extravío?',
+    answer: 'Puedes bloquear la tarjeta inmediatamente desde el portal o app móvil, o llamando a nuestro servicio 24/7. Reposición rápida con los saldos no utilizados intactos y transferidos a una nueva tarjeta.'
   }
 ];
 
@@ -128,7 +143,7 @@ const FAQSection = () => {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                     >
-                      <div className="px-5 pb-6 sm:px-6 text-xs sm:text-sm text-slate-800 leading-relaxed border-t border-slate-100 pt-4 bg-slate-50/50">
+                      <div className="px-5 pb-6 sm:px-6 text-sm sm:text-base text-slate-900 !leading-[1.8] border-t border-slate-100 pt-4 bg-slate-50/50">
                         {faq.answer}
                       </div>
                     </motion.div>
