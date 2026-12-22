@@ -1,13 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html",
-      "condition": {
-        "not": [
-          { "source": "/combustible/assets/(.*)" }
-        ]
-      }
+      "source": "/((?!combustible/assets/).*)",
+      "destination": "/index.html"
     }
   ]
 }
